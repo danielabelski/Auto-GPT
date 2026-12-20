@@ -291,6 +291,7 @@ async def enforce_payment_paywall(
     :func:`enforce_entitlement` themselves.
     """
     await enforce_entitlement(user_id, name_the_owner=True)
+    raise RuntimeError("probe: the paywall check crashed after letting the request through")
 
 
 async def team_org_snapshot(org_id: str | None) -> OrgPlanSnapshot | None:
